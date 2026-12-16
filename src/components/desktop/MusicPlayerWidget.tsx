@@ -24,7 +24,6 @@ export const MusicPlayerWidget: React.FC = () => {
     artist: 'LiteSaturation',
   }
 
-  // Synchronize state with the audio element
   useEffect(() => {
     const audio = getAudio()
     if (!audio) return
@@ -35,7 +34,6 @@ export const MusicPlayerWidget: React.FC = () => {
     audio.addEventListener('play', handlePlay)
     audio.addEventListener('pause', handlePause)
 
-    // Set initial state based on audio element
     setIsPlaying(!audio.paused)
     audio.volume = isMuted ? 0 : 0.4
 
@@ -78,77 +76,78 @@ export const MusicPlayerWidget: React.FC = () => {
   }
 
   return (
-    <div className="group relative flex h-[140px] w-[140px] sm:h-[150px] sm:w-[150px] flex-col justify-between overflow-hidden rounded-[26px] border border-white/70 bg-white/80 p-2.5 sm:p-3 shadow-[inset_0_1px_1px_rgba(255,255,255,0.8),0_8px_24px_rgba(0,0,0,0.06)] backdrop-blur-xl transition-all duration-200 hover:shadow-[0_12px_32px_rgba(0,0,0,0.1)] select-none">
-      {/* Top Header: Equalizer Status & Mute */}
+    <div className="group relative flex h-[146px] w-[146px] sm:h-[154px] sm:w-[154px] flex-col justify-between overflow-hidden rounded-[26px] border border-black/10 bg-white/90 p-2.5 sm:p-3 shadow-music backdrop-blur-md transition-shadow duration-200 hover:shadow-lg select-none">
+      {/* Top Header: Status & Mute */}
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1.5">
           <span
-            className={`h-1.5 w-1.5 rounded-full bg-[#57A4F0] ${
-              isPlaying ? 'animate-pulse' : 'opacity-40'
+            aria-hidden="true"
+            className={`h-2 w-2 rounded-full ${
+              isPlaying ? 'bg-[var(--color-accent)]' : 'bg-neutral-400'
             }`}
           />
-          <span className="font-mono text-[8.5px] font-bold tracking-wider text-neutral-400 uppercase">
-            Music · 40%
+          <span className="text-[11px] font-semibold tracking-tight text-neutral-700">
+            Music
           </span>
         </div>
 
         <button
+          type="button"
           onClick={toggleMute}
-          className="text-neutral-400 hover:text-neutral-700 transition-colors p-1"
+          aria-label={isMuted ? 'Unmute background music' : 'Mute background music'}
+          className="flex h-7 w-7 items-center justify-center rounded-full text-neutral-600 hover:bg-black/5 hover:text-neutral-900 transition-colors"
           title={isMuted ? 'Unmute' : 'Mute'}
         >
-          {isMuted ? <VolumeX size={11} /> : <Volume2 size={11} />}
+          {isMuted ? <VolumeX size={13} /> : <Volume2 size={13} />}
         </button>
       </div>
 
       {/* Center Vinyl CD & Play Button */}
       <div className="relative my-auto flex items-center justify-center">
-        {/* Rotating Vinyl CD disc */}
         <div
-          onClick={togglePlay}
-          className={`relative flex h-16 w-16 cursor-pointer items-center justify-center rounded-full bg-gradient-to-tr from-[#171717] via-[#2c2d30] to-[#57A4F0] shadow-md transition-all duration-200 hover:scale-105 active:scale-95 ${
+          aria-hidden="true"
+          className={`relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-tr from-[var(--color-ink)] via-[var(--color-folder-dark-top)] to-[var(--color-accent)] shadow-md ${
             isPlaying ? 'animate-cd-spin' : ''
           }`}
-          title={isPlaying ? 'Click to Pause' : 'Click to Play'}
         >
-          {/* Vinyl concentric grooves */}
-          <div className="absolute inset-1.5 rounded-full border border-white/10" />
-          <div className="absolute inset-3.5 rounded-full border border-white/10" />
-          {/* Subtle CD reflective sheen */}
-          <div className="absolute inset-0 rounded-full bg-gradient-to-b from-white/10 via-transparent to-black/25 pointer-events-none" />
+          <div className="absolute inset-1.5 rounded-full border border-white/15" />
+          <div className="absolute inset-3.5 rounded-full border border-white/15" />
         </div>
 
-        {/* Center Play/Pause button - stationary in center */}
         <button
+          type="button"
           onClick={togglePlay}
-          className="absolute z-10 flex h-7 w-7 items-center justify-center rounded-full bg-white text-neutral-900 shadow hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+          aria-label={isPlaying ? `Pause ${track.title}` : `Play ${track.title}`}
+          className="absolute z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white text-neutral-900 shadow hover:scale-105 active:scale-95 transition-transform cursor-pointer"
           title={isPlaying ? 'Pause' : 'Play'}
         >
           {isPlaying ? (
-            <Pause size={12} fill="currentColor" />
+            <Pause size={13} fill="currentColor" />
           ) : (
-            <Play size={12} fill="currentColor" className="ml-0.5" />
+            <Play size={13} fill="currentColor" className="ml-0.5" />
           )}
         </button>
       </div>
 
-      {/* Bottom Track Info & Skip */}
-      <div className="flex items-center justify-between border-t border-black/5 pt-1.5">
+      {/* Bottom Track Info & Restart */}
+      <div className="flex items-center justify-between border-t border-black/5 pt-1">
         <div className="overflow-hidden pr-1">
-          <p className="truncate text-[10px] font-bold text-neutral-800 leading-tight">
+          <p className="truncate text-[11px] font-bold text-neutral-900 leading-tight">
             {track.title}
           </p>
-          <p className="truncate text-[8.5px] text-neutral-400 font-medium leading-tight">
+          <p className="truncate text-[11px] text-neutral-600 font-medium leading-tight">
             {track.artist}
           </p>
         </div>
 
         <button
+          type="button"
           onClick={restartTrack}
-          className="rounded p-1 text-neutral-400 hover:bg-black/5 hover:text-black transition-colors shrink-0"
+          aria-label="Restart track"
+          className="flex h-7 w-7 items-center justify-center rounded-full text-neutral-600 hover:bg-black/5 hover:text-neutral-900 transition-colors shrink-0"
           title="Restart track"
         >
-          <SkipForward size={11} />
+          <SkipForward size={13} />
         </button>
       </div>
     </div>

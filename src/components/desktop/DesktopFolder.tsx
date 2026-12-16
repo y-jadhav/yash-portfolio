@@ -1,11 +1,13 @@
 import React from 'react'
 import { Image as ImageIcon } from 'lucide-react'
+import { videoPreloader } from '../../utils/videoPreloader'
 
 interface DesktopFolderProps {
   id?: string
   name: string
   thumbnailSrc?: string
   fileName?: string
+  videoSrc?: string
   onClick: () => void
   isOpen?: boolean
   format?: 'MP4' | 'MEDIA' | 'PDF'
@@ -34,6 +36,7 @@ export const DesktopFolder: React.FC<DesktopFolderProps> = ({
   name,
   thumbnailSrc,
   fileName,
+  videoSrc,
   onClick,
   isOpen = false,
   format = 'MP4',
@@ -44,14 +47,20 @@ export const DesktopFolder: React.FC<DesktopFolderProps> = ({
     (id ? DEFAULT_THUMBNAILS[id] : undefined) ||
     DEFAULT_THUMBNAILS[name]
   const displayLabel = fileName || `${name}.${isMedia ? 'png' : 'mp4'}`
+  const actionLabel = isMedia
+    ? `View ${name} infographics and publication reports`
+    : `Watch ${displayLabel}`
 
   return (
-    <div
+    <button
+      type="button"
       onClick={onClick}
-      className={`group flex w-[88px] [@media(max-height:860px)]:w-[78px] flex-col items-center rounded-xl p-1 [@media(max-height:860px)]:p-0.5 transition-all duration-150 cursor-pointer select-none ${
-        isOpen ? 'bg-black/10 ring-1 ring-[#57A4F0]' : 'hover:bg-white/40 active:bg-white/60'
+      onMouseEnter={() => videoSrc && videoPreloader.preload(videoSrc)}
+      aria-label={actionLabel}
+      className={`group flex w-[92px] [@media(max-height:860px)]:w-[84px] min-h-[44px] flex-col items-center rounded-xl p-1.5 [@media(max-height:860px)]:p-1 transition-colors duration-150 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] ${
+        isOpen ? 'bg-black/10 ring-1 ring-[var(--color-accent)]' : 'hover:bg-white/50 active:bg-white/70'
       }`}
-      title={isMedia ? `Click to view ${name} infographics & publication reports` : `Click to watch ${displayLabel}`}
+      title={actionLabel}
     >
       {/* Authentic macOS Desktop Thumbnail Preview */}
       <div className="relative w-[68px] h-[38.25px] [@media(max-height:860px)]:w-[58px] [@media(max-height:860px)]:h-[32.6px] transition-transform duration-150 group-hover:scale-105 group-active:scale-95">
@@ -60,7 +69,7 @@ export const DesktopFolder: React.FC<DesktopFolderProps> = ({
           <div className="absolute -inset-0.5 rounded-[7px] bg-neutral-300/80 border border-black/10 rotate-1 shadow-sm -z-10" />
         )}
 
-        <div className="relative h-full w-full overflow-hidden rounded-[7px] [@media(max-height:860px)]:rounded-[5.5px] border border-black/25 bg-neutral-900 shadow-[0_2px_8px_rgba(0,0,0,0.22)] ring-1 ring-white/15">
+        <div className="relative h-full w-full overflow-hidden rounded-[7px] [@media(max-height:860px)]:rounded-[5.5px] border border-black/25 bg-neutral-900 shadow-folder ring-1 ring-white/15">
           {thumb ? (
             <img
               src={thumb}
@@ -69,15 +78,15 @@ export const DesktopFolder: React.FC<DesktopFolderProps> = ({
               loading="eager"
             />
           ) : (
-            <div className="h-full w-full bg-gradient-to-b from-[#2A2B31] to-[#141518]" />
+            <div className="h-full w-full bg-gradient-to-b from-[var(--color-folder-dark-top)] to-[var(--color-dark-surface)]" />
           )}
 
           {/* Subtle macOS gloss sheen overlay across top third */}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-black/30" />
 
-          {/* Centered Frosted Action Icon on Hover (Gallery icon for media, Play icon for video) */}
+          {/* Centered Frosted Action Icon on Hover */}
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-150 group-hover:opacity-100">
-            <div className="flex h-5 w-5 items-center justify-center rounded-full bg-black/60 backdrop-blur-sm shadow-sm ring-1 ring-white/30">
+            <div className="flex h-5 w-5 items-center justify-center rounded-full bg-black/65 backdrop-blur-sm shadow-sm ring-1 ring-white/30">
               {isMedia ? (
                 <ImageIcon size={11} className="text-white" />
               ) : (
@@ -90,10 +99,10 @@ export const DesktopFolder: React.FC<DesktopFolderProps> = ({
         </div>
       </div>
 
-      {/* macOS File Name Label (e.g. Ciper Analytics.png or Delimitation.mp4) */}
-      <span className="mt-1 [@media(max-height:860px)]:mt-0.5 line-clamp-2 text-center font-sans text-[11px] [@media(max-height:860px)]:text-[9.5px] font-medium leading-tight tracking-tight text-neutral-800 drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)] group-hover:text-black">
+      {/* macOS File Name Label */}
+      <span className="mt-1 [@media(max-height:860px)]:mt-0.5 line-clamp-2 text-center font-sans text-[11px] font-medium leading-tight tracking-tight text-neutral-900 drop-shadow-label group-hover:text-black">
         {displayLabel}
       </span>
-    </div>
+    </button>
   )
 }

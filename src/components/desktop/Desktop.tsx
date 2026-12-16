@@ -43,47 +43,37 @@ export const Desktop: React.FC<DesktopProps> = ({
   }
 
   return (
-    <div className="relative flex min-h-[calc(100vh-1.75rem)] w-full flex-col items-center justify-center overflow-x-hidden bg-[#fafafa] pb-28 sm:pb-32 lg:pb-28">
+    <div className="relative flex min-h-[calc(100vh-2rem)] w-full flex-col items-center justify-center overflow-x-clip bg-[var(--color-surface)] pb-28 sm:pb-32 lg:pb-28">
       {/* Subtle macOS Desktop Wallpaper Grid */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:24px_24px] opacity-60" />
+      <div className="pointer-events-none absolute inset-0 desktop-dot-grid opacity-60" />
 
-      {/* =========================================================================
-          TOP-LEFT SIDE: 2x2 WIDGET GRID (STACKED AT TOP-LEFT WITH SMALL EQUAL MARGIN)
-          Placement:
-          1. Clock     2. Calendar
-          3. Music     4. Photo
-         ========================================================================= */}
+      {/* TOP-LEFT SIDE: 2x2 WIDGET GRID */}
       <div className="hidden lg:grid absolute top-4 lg:top-5 left-3 lg:left-4 min-[1380px]:left-6 grid-cols-2 gap-2.5 lg:gap-3 min-[1380px]:gap-3.5 z-20 select-none lg:scale-[0.85] min-[1380px]:scale-100 origin-top-left transition-transform duration-150">
-        {/* 1. Clock */}
         <DraggableWidget style={{ position: 'relative' }}>
           <AnalogClockWidget />
         </DraggableWidget>
 
-        {/* 2. Calendar */}
         <DraggableWidget style={{ position: 'relative' }}>
           <CalendarWidget onOpenBooking={onOpenContact} />
         </DraggableWidget>
 
-        {/* 3. Music */}
         <DraggableWidget style={{ position: 'relative' }}>
           <MusicPlayerWidget />
         </DraggableWidget>
 
-        {/* 4. Photo */}
         <DraggableWidget style={{ position: 'relative' }}>
           <PortraitWidget onClick={onOpenProfile} />
         </DraggableWidget>
       </div>
 
-      {/* =========================================================================
-          TOP-RIGHT SIDE: FOLDERS STACKED VERTICALLY (NO BUBBLES, SAME CLEAN ICONS)
-         ========================================================================= */}
+      {/* TOP-RIGHT SIDE: FOLDERS STACKED VERTICALLY */}
       <div className="hidden lg:flex absolute top-3.5 right-4 sm:right-6 xl:right-8 flex-col items-center gap-1.5 [@media(max-height:860px)]:gap-0.5 z-20 select-none">
         {caseStudies.map((study) => (
           <DesktopFolder
             key={study.id}
             id={study.id}
             name={study.folderName}
+            videoSrc={study.videoSrc}
             format={study.id === 'ciper-analytics' ? 'MEDIA' : 'MP4'}
             onClick={() => handleItemClick(study)}
           />
@@ -93,12 +83,13 @@ export const Desktop: React.FC<DesktopProps> = ({
         <a
           href="/CV_Yash_Jadhav.pdf"
           download
-          className="group flex w-[86px] [@media(max-height:860px)]:w-[76px] flex-col items-center rounded-xl p-1 [@media(max-height:860px)]:p-0.5 transition-all duration-150 hover:bg-white/40 active:bg-white/60 cursor-pointer select-none"
+          aria-label="Download CV_Yash_Jadhav.pdf"
+          className="group flex w-[92px] [@media(max-height:860px)]:w-[84px] min-h-[44px] flex-col items-center rounded-xl p-1.5 [@media(max-height:860px)]:p-1 transition-colors duration-150 hover:bg-white/50 active:bg-white/70 cursor-pointer select-none"
         >
           <div className="relative flex h-10 w-10 [@media(max-height:860px)]:h-8 [@media(max-height:860px)]:w-8 items-center justify-center rounded-xl border border-black/10 bg-white p-1.5 [@media(max-height:860px)]:p-1 shadow-sm transition-transform duration-150 group-hover:scale-105">
-            <FileText size={20} className="text-[#ef4444] [@media(max-height:860px)]:w-4 [@media(max-height:860px)]:h-4" />
+            <FileText size={20} className="text-[var(--color-danger)] [@media(max-height:860px)]:w-4 [@media(max-height:860px)]:h-4" aria-hidden="true" />
           </div>
-          <span className="mt-1 [@media(max-height:860px)]:mt-0.5 text-center font-sans text-[10.5px] [@media(max-height:860px)]:text-[9.5px] font-semibold text-neutral-800 drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)]">
+          <span className="mt-1 [@media(max-height:860px)]:mt-0.5 text-center font-sans text-[11px] font-semibold text-neutral-900 drop-shadow-label">
             CV_Yash.pdf
           </span>
         </a>
@@ -106,7 +97,6 @@ export const Desktop: React.FC<DesktopProps> = ({
 
       {/* Mobile / Tablet Responsive Fallback: Top 2x2 Widgets (< lg) */}
       <div className="flex lg:hidden flex-col items-center w-full px-3 pt-5 pb-2">
-        {/* 2x2 Clean Proportional Widget Grid */}
         <div className="grid grid-cols-2 gap-3 w-full max-w-[316px] mx-auto mb-2">
           <div className="flex items-center justify-center">
             <AnalogClockWidget />
@@ -123,10 +113,8 @@ export const Desktop: React.FC<DesktopProps> = ({
         </div>
       </div>
 
-      {/* =========================================================================
-          CENTERED HERO: CENTER-ALIGNED BOTH VERTICALLY & HORIZONTALLY
-         ========================================================================= */}
-      <div className="relative z-10 flex w-full flex-1 items-center justify-center text-center px-4 sm:px-6 lg:px-8 lg:pl-32 xl:pl-8 py-4 lg:py-6 my-auto">
+      {/* CENTERED HERO */}
+      <div className="relative z-10 flex w-full flex-1 items-center justify-center text-center px-3 sm:px-6 lg:px-8 lg:pl-32 xl:pl-8 py-4 lg:py-6 my-auto">
         <HeroCard onExploreWork={onExploreWork} />
       </div>
 
@@ -138,6 +126,7 @@ export const Desktop: React.FC<DesktopProps> = ({
               key={study.id}
               id={study.id}
               name={study.folderName}
+              videoSrc={study.videoSrc}
               format={study.id === 'ciper-analytics' ? 'MEDIA' : 'MP4'}
               onClick={() => handleItemClick(study)}
             />
@@ -146,22 +135,20 @@ export const Desktop: React.FC<DesktopProps> = ({
             href="/CV_Yash_Jadhav.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="group col-start-2 flex w-[86px] flex-col items-center rounded-xl p-1 transition-all duration-150 hover:bg-white/40 active:bg-white/60 cursor-pointer select-none"
+            aria-label="Open CV_Yash_Jadhav.pdf"
+            className="group col-start-2 flex w-[92px] min-h-[44px] flex-col items-center rounded-xl p-1.5 transition-colors duration-150 hover:bg-white/50 active:bg-white/70 cursor-pointer select-none"
           >
             <div className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-black/10 bg-white p-1.5 shadow-sm transition-transform duration-150 group-hover:scale-105">
-              <FileText size={20} className="text-[#ef4444]" />
+              <FileText size={20} className="text-[var(--color-danger)]" aria-hidden="true" />
             </div>
-            <span className="mt-1 text-center font-sans text-[10.5px] font-semibold text-neutral-800 drop-shadow-[0_1px_1px_rgba(255,255,255,0.9)]">
+            <span className="mt-1 text-center font-sans text-[11px] font-semibold text-neutral-900 drop-shadow-label">
               CV_Yash.pdf
             </span>
           </a>
         </div>
       </div>
 
-      {/* =========================================================================
-          APP LAUNCHER (PRODUCTION TOOLS)
-          Elena's verified placement: bottom: 120px; right: 48px;
-         ========================================================================= */}
+      {/* APP LAUNCHER (PRODUCTION TOOLS) */}
       <AppLauncher
         onOpenTerminal={onOpenTerminal}
         onOpenReel={onOpenReel}

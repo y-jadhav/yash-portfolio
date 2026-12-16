@@ -2,43 +2,33 @@ import { useState, useEffect } from 'react'
 
 type CacheUpdateListener = (src: string, blobUrl: string) => void
 
+interface NetworkInformation {
+  saveData?: boolean
+  effectiveType?: string
+}
+
 class BackgroundVideoPreloader {
   private cache: Map<string, string> = new Map()
-  private isStarted = false
+  private inFlight: Set<string> = new Set()
   private listeners: Set<CacheUpdateListener> = new Set()
-  private queue: string[] = [
-    '/videos/jnpa-yt-video.mp4',
-    '/videos/shubham-rode-reel.mp4',
-    '/videos/poligram-pr-1nov.mp4',
-    '/videos/ai-openclawd-promo.mp4',
-    '/videos/poligram-delimitation.mp4',
-  ]
 
   public start() {
-    if (this.isStarted || typeof window === 'undefined') return
-    this.isStarted = true
-
-    const schedulePreload = () => {
-      // 1.5s delay after page load to ensure fonts, icons, and hero UI load completely first
-      setTimeout(() => {
-        this.preloadNext()
-      }, 1500)
-    }
-
-    if (document.readyState === 'complete') {
-      schedulePreload()
-    } else {
-      window.addEventListener('load', schedulePreload, { once: true })
-    }
+    // Intentionally a no-op on initial page load to avoid eager multi-MP4 bandwidth/memory consumption.
+    // Videos are streamed on demand or preloaded on explicit user intent via preload(src).
   }
 
-  private async preloadNext() {
-    if (this.queue.length === 0) return
-    const src = this.queue.shift()!
+  public async preload(src: string) {
+    if (typeof window === 'undefined' || !src || !src.endsWith('.mp4')) return
+    if (this.cache.has(src) || this.inFlight.has(src)) return
 
+    const conn = (navigator as Navigator & { connection?: NetworkInformation }).connection
+    if (conn?.saveData || conn?.effectiveType === '2g' || conn?.effectiveType === 'slow-2g') {
+      return
+    }
+
+    this.inFlight.add(src)
     try {
-      // Use low network priority so background loading never degrades user interactions
-      const response = await fetch(src, { priority: 'low' } as any)
+      const response = await fetch(src, { priority: 'low' } as RequestInit)
       if (response.ok) {
         const blob = await response.blob()
         const blobUrl = URL.createObjectURL(blob)
@@ -46,13 +36,10 @@ class BackgroundVideoPreloader {
         this.notifyListeners(src, blobUrl)
       }
     } catch {
-      // Fallback silently if offline or blocked; regular streaming handles playback
+      // Fallback silently; regular streaming handles playback
+    } finally {
+      this.inFlight.delete(src)
     }
-
-    // Gentle pacing between videos to keep mobile devices cool and responsive
-    setTimeout(() => {
-      this.preloadNext()
-    }, 600)
   }
 
   public getVideoUrl(src: string): string {
