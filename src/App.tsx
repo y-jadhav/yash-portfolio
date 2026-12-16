@@ -109,18 +109,31 @@ export const App: React.FC = () => {
     }, 200)
   }
 
-  // Gracefully reveal site and dismiss the preloader once React initializes
+  // Force scroll to top (home screen) on page refresh and disable browser scroll restoration
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual'
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+  }, [])
+
+  // Remove the preloader from the DOM once both React initializes and the curved-curtain animation completes
   useEffect(() => {
     const loader = document.getElementById('site-loader')
-    if (loader) {
-      const timer = setTimeout(() => {
-        loader.style.opacity = '0'
-        loader.style.visibility = 'hidden'
-        setTimeout(() => {
-          loader.remove()
-        }, 500)
-      }, 350)
-      return () => clearTimeout(timer)
+    if (!loader) return
+
+    const dismissLoader = () => {
+      loader.remove()
+    }
+
+    if ((window as Window & { __helloLoaderDone?: boolean }).__helloLoaderDone) {
+      dismissLoader()
+      return
+    }
+
+    window.addEventListener('hello-loader-done', dismissLoader, { once: true })
+    return () => {
+      window.removeEventListener('hello-loader-done', dismissLoader)
     }
   }, [])
 
@@ -180,12 +193,12 @@ export const App: React.FC = () => {
   }
 
   return (
-    <div className="relative min-h-screen bg-[#fafafa] text-[#171717]">
-      {/* 1. Sticky 28px macOS Menu Bar */}
+    <div className="relative min-h-screen bg-[var(--color-surface)] text-[var(--color-ink)]">
+      {/* 1. Sticky macOS Menu Bar */}
       <MenuBar />
 
       <main>
-        {/* 2. Full-viewport macOS Desktop Canvas with Elena's Verified Layout */}
+        {/* 2. Full-viewport macOS Desktop Canvas */}
         <Desktop
           onOpenCaseStudy={handleOpenCaseStudy}
           onOpenCaseStudyWithAsset={handleOpenCaseStudyWithAsset}
@@ -198,15 +211,12 @@ export const App: React.FC = () => {
         />
 
         {/* 3. Below Desktop: Stacking Sticky "Finder Window" Superpowers */}
-        <section id="work" className="relative z-10 mx-auto max-w-[1300px] px-4 sm:px-6 py-12 scroll-mt-8">
+        <section id="work" className="relative z-10 mx-auto max-w-[1300px] px-4 sm:px-6 py-12 scroll-mt-10">
           <div className="mb-8 text-center select-none">
-            <span className="font-mono text-xs font-bold text-[#57A4F0] uppercase tracking-widest">
-              Stacking Sticky Work Pillars
-            </span>
-            <h2 className="mt-1 text-2xl sm:text-3xl font-extrabold text-neutral-900 tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 tracking-tight text-balance">
               Core Creative Superpowers
             </h2>
-            <p className="mt-1.5 text-xs sm:text-sm text-neutral-500 max-w-md mx-auto">
+            <p className="mt-2 text-xs sm:text-sm text-neutral-600 max-w-md mx-auto text-pretty">
               Scroll down to explore my key creative pillars and production case studies. Each window highlights how I approach narrative structure, motion graphics, and audience growth.
             </p>
           </div>
@@ -228,7 +238,7 @@ export const App: React.FC = () => {
         <HighlightsSection />
 
         {/* 5. Featured Channels & Platforms Marquee */}
-        <PressMarquee />
+        <PressMarquee onPlayVideo={handlePlayVideo} />
 
         {/* 6. Footer & Direct Coordinates */}
         <Footer />

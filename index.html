@@ -69,10 +69,10 @@
     }
     </script>
 
-    <!-- Google Fonts: Bricolage Grotesque, Syne, Plus Jakarta Sans, JetBrains Mono -->
+    <!-- Google Fonts: Bricolage Grotesque, Syne, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
     <style>
       #site-loader {
@@ -80,84 +80,136 @@
         inset: 0;
         z-index: 99999;
         display: flex;
-        flex-direction: column;
         align-items: center;
         justify-content: center;
         background-color: #fafafa;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.45s;
+        color: #171717;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Bricolage Grotesque", "Segoe UI", Roboto, sans-serif;
+        transform: translate3d(0, 0, 0);
+        transition: transform 1.15s cubic-bezier(0.76, 0, 0.24, 1);
+        pointer-events: auto;
+        will-change: transform;
+      }
+      #site-loader.is-sliding {
+        transform: translate3d(0, -100%, 0);
         pointer-events: none;
       }
-      .loader-content {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 20px;
-      }
-      .loader-squircle {
-        width: 56px;
-        height: 56px;
-        border-radius: 15px;
-        background: linear-gradient(135deg, #ffffff 0%, #f1f3f7 100%);
-        border: 1px solid rgba(0,0,0,0.08);
-        box-shadow: 0 8px 24px rgba(0,0,0,0.06), inset 0 1px 1px rgba(255,255,255,0.9);
+      .hello-stage {
         display: flex;
         align-items: center;
         justify-content: center;
-        animation: elena-loader-pulse 2s ease-in-out infinite;
+        gap: 12px;
+        padding: 0 24px;
+        opacity: 1;
+        transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        user-select: none;
       }
-      .loader-monogram {
-        font-family: 'Syne', system-ui, sans-serif;
-        font-size: 20px;
-        font-weight: 800;
+      .hello-stage.is-fading {
+        opacity: 0;
+      }
+      .hello-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 9999px;
+        background-color: #1d6fc2;
+        flex-shrink: 0;
+      }
+      .hello-word {
+        font-size: clamp(1.875rem, 4vw, 3rem);
+        font-weight: 400;
+        letter-spacing: -0.025em;
+        line-height: 1.15;
         color: #171717;
-        letter-spacing: -0.5px;
+        margin: 0;
       }
-      .loader-progress-track {
-        width: 120px;
-        height: 3px;
-        border-radius: 999px;
-        background: rgba(0,0,0,0.06);
-        overflow: hidden;
-        position: relative;
-      }
-      .loader-progress-bar {
+      .loader-curve {
         position: absolute;
-        top: 0;
-        bottom: 0;
-        width: 45%;
-        border-radius: 999px;
-        background: #57A4F0;
-        animation: elena-loader-progress 1.3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        left: 0;
+        top: calc(100% - 2px);
+        width: 100%;
+        height: 24dvh;
+        pointer-events: none;
+        overflow: visible;
+        transform-origin: top center;
+        transform: scaleY(1);
+        transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1) 0.35s;
+        filter: drop-shadow(0 16px 28px rgba(23, 23, 23, 0.08));
       }
-      @keyframes elena-loader-pulse {
-        0%, 100% { transform: scale(1); opacity: 0.95; }
-        50% { transform: scale(1.05); opacity: 1; }
+      #site-loader.is-sliding .loader-curve {
+        transform: scaleY(0);
       }
-      @keyframes elena-loader-progress {
-        0% { left: -45%; width: 30%; }
-        50% { left: 25%; width: 50%; }
-        100% { left: 100%; width: 30%; }
+      @media (prefers-reduced-motion: reduce) {
+        #site-loader {
+          transition: opacity 0.25s ease;
+        }
+        #site-loader.is-sliding {
+          transform: none;
+          opacity: 0;
+        }
+        .loader-curve {
+          display: none;
+        }
       }
     </style>
   </head>
   <body class="bg-[#fafafa] text-[#171717] antialiased selection:bg-[#57A4F0]/20 selection:text-[#171717]">
     <!--
-      Elena-Style Elegant Site Reveal & Preloader:
-      Prevents any flash of unstyled content while React bundles load.
-      Fades out smoothly with a graceful curtain reveal once React mounts.
+      Curved-Curtain Multilingual "Hello" Preloader:
+      Cycles 9 greetings at 160ms intervals, fades out, and lifts the curved curtain.
     -->
     <div id="site-loader" aria-hidden="true">
-      <div class="loader-content">
-        <div class="loader-squircle">
-          <span class="loader-monogram">YJ</span>
-        </div>
-        <div class="loader-progress-track">
-          <div class="loader-progress-bar"></div>
-        </div>
+      <div id="hello-stage" class="hello-stage">
+        <span class="hello-dot"></span>
+        <span id="hello-word" class="hello-word">Hello</span>
       </div>
+      <svg class="loader-curve" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M 0 0 L 100 0 Q 50 200 0 0 Z" fill="#fafafa"></path>
+      </svg>
     </div>
+    <script>
+      (function () {
+        var loader = document.getElementById('site-loader');
+        var stage = document.getElementById('hello-stage');
+        var wordEl = document.getElementById('hello-word');
+        if (!loader || !stage || !wordEl) {
+          window.__helloLoaderDone = true;
+          return;
+        }
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) {
+          setTimeout(function () {
+            loader.classList.add('is-sliding');
+            setTimeout(function () {
+              window.__helloLoaderDone = true;
+              window.dispatchEvent(new CustomEvent('hello-loader-done'));
+            }, 260);
+          }, 450);
+          return;
+        }
+
+        var greetings = ['Hello', 'Bonjour', 'स्वागत हे', 'Ciao', 'Olá', 'おい', 'Hallå', 'Guten Tag', 'Hallo'];
+        var idx = 0;
+
+        var interval = setInterval(function () {
+          idx += 1;
+          if (idx >= greetings.length) {
+            clearInterval(interval);
+            setTimeout(function () {
+              stage.classList.add('is-fading');
+              setTimeout(function () {
+                loader.classList.add('is-sliding');
+                setTimeout(function () {
+                  window.__helloLoaderDone = true;
+                  window.dispatchEvent(new CustomEvent('hello-loader-done'));
+                }, 1160);
+              }, 280);
+            }, 250);
+            return;
+          }
+          wordEl.textContent = greetings[idx];
+        }, 160);
+      })();
+    </script>
 
     <!--
       Pre-rendered Semantic Fallback for AI Browsing Crawlers & Non-JS Bots (ChatGPT, Claude, Perplexity, etc.)

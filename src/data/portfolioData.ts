@@ -366,12 +366,54 @@ export const workHistory = [
 ]
 
 export const publicationsMarquee = [
-  { name: 'Poligram News', role: 'Lead Video Producer', note: '0 → 55K+ Followers' },
-  { name: 'Ciper Analytics', role: 'Visual Data Infographics', note: 'Governance Reports' },
-  { name: 'Rode Exports', role: 'Social Growth Strategy', note: '10K → 75K+ Reels' },
-  { name: 'Eazyfixit Media', role: 'Team Leader Post-Production', note: 'Commercial Campaigns' },
-  { name: 'JNPA Port Visit', role: 'Cinematic Documentary', note: 'Shubham Rode EXIM' },
-  { name: 'Infosys Springboard', role: 'Advanced Video Certification', note: 'Premiere Pro' },
-  { name: 'Anthropic AI Fluency', role: 'Prompting & Creative GenAI', note: 'LLM Pipelines' },
-  { name: 'Microsoft & LinkedIn', role: 'Generative AI Specialist', note: 'Industry Credential' },
+  {
+    name: 'Poligram News',
+    role: 'Lead Video Producer',
+    note: '0 → 55K+ Followers',
+    url: 'https://www.instagram.com/poligramnews/',
+  },
+  {
+    name: 'Ciper Analytics',
+    role: 'Visual Data Infographics',
+    note: 'Governance Reports',
+    mediaSrc: '/ciper/Top 5 CM Post.png',
+    mediaTitle: 'Ciper Analytics: Publication-Grade Infographics',
+  },
+  {
+    name: 'Rode Exports',
+    role: 'Social Growth Strategy',
+    note: '10K → 75K+ Reels',
+    url: 'https://www.instagram.com/shubhamrode_exim/',
+  },
+  {
+    name: 'Eazyfixit Media',
+    role: 'Team Leader Post-Production',
+    note: 'Commercial Campaigns',
+    url: 'https://www.instagram.com/eazyfixit/',
+  },
+  {
+    name: 'JNPA Port Visit',
+    role: 'Cinematic Documentary',
+    note: 'Shubham Rode EXIM',
+    mediaSrc: '/videos/jnpa-yt-video.mp4',
+    mediaTitle: 'JNPA Port Visit: EXIM Practical Learning',
+  },
+  {
+    name: 'Infosys Springboard',
+    role: 'Advanced Video Certification',
+    note: 'Premiere Pro',
+    url: 'https://www.linkedin.com/in/yashjadhav-yj/overlay/Certifications/960165963/treasury/?profileId=ACoAADyk_jsBA1njqwmX8DubsA2C5t3bzVeVWow',
+  },
+  {
+    name: 'Anthropic AI Fluency',
+    role: 'Prompting & Creative GenAI',
+    note: 'LLM Pipelines',
+    url: 'https://verify.skilljar.com/c/n5e84xgmqo5m',
+  },
+  {
+    name: 'Microsoft & LinkedIn',
+    role: 'Generative AI Specialist',
+    note: 'Industry Credential',
+    url: 'https://www.linkedin.com/learning/certificates/3a195491a6208eb943de2a9d2e75610c9cdd4317e907fe851a2de3120b7098df?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_certifications_details%3BI52RVkJuQNmqZKHBDHuegA%3D%3D',
+  },
 ]
