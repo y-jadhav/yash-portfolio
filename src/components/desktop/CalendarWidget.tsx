@@ -17,29 +17,30 @@ export const CalendarWidget: React.FC<CalendarWidgetProps> = ({ onOpenBooking })
   const weekdaysHeader = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
 
   return (
-    <div
+    <button
+      type="button"
       onClick={onOpenBooking}
       title="Book a meeting"
-      className="group relative flex h-[140px] w-[140px] sm:h-[150px] sm:w-[150px] cursor-pointer flex-col justify-start rounded-2xl border border-white/60 bg-white/80 p-3 sm:p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.8),0_8px_32px_rgba(0,0,0,0.08)] backdrop-blur-2xl transition-all duration-200 hover:shadow-[0_12px_36px_rgba(0,0,0,0.12)] select-none"
+      aria-label={`Calendar: ${weekday}, ${dayNumber}. Click to jump to contact and booking section.`}
+      className="group relative flex h-[146px] w-[146px] sm:h-[154px] sm:w-[154px] cursor-pointer flex-col justify-between rounded-2xl border border-black/10 bg-white/90 p-2.5 sm:p-3 text-left shadow-calendar backdrop-blur-md transition-shadow duration-200 hover:shadow-lg select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
     >
-      {/* Weekday name */}
-      <p
-        className="text-[9px] font-bold uppercase tracking-[0.06em]"
-        style={{ color: '#FF3700' }}
-      >
-        {weekday}
-      </p>
-
-      {/* Date Number */}
-      <p className="text-[22px] font-semibold leading-none tracking-tight text-neutral-900 mt-0.5">
-        {dayNumber}
-      </p>
+      <div className="flex items-baseline justify-between w-full">
+        <span className="text-[11px] font-bold text-[var(--color-danger-dark)]">
+          {weekday.slice(0, 3)}
+        </span>
+        <span className="text-[20px] font-bold leading-none tracking-tight text-neutral-900 tabular-nums">
+          {dayNumber}
+        </span>
+      </div>
 
       {/* Monthly Calendar Grid */}
-      <div className="mt-1 grid grid-cols-7 gap-x-[3px] gap-y-[1.5px] text-center text-[7.5px] leading-[10px] text-black/50">
+      <div
+        aria-hidden="true"
+        className="mt-1 grid w-full grid-cols-7 gap-x-[2px] gap-y-[1px] text-center text-[11px] leading-[13px] text-neutral-700"
+      >
         {/* Weekday Column Headers */}
         {weekdaysHeader.map((d, idx) => (
-          <span key={idx} className="font-semibold text-black/30">
+          <span key={idx} className="font-semibold text-neutral-500">
             {d}
           </span>
         ))}
@@ -59,8 +60,8 @@ export const CalendarWidget: React.FC<CalendarWidgetProps> = ({ onOpenBooking })
               key={day}
               className={
                 isToday
-                  ? 'mx-auto flex h-[11px] w-[11px] items-center justify-center rounded-full bg-black font-semibold text-white'
-                  : ''
+                  ? 'mx-auto flex h-[13px] w-[13px] items-center justify-center rounded-full bg-neutral-900 font-bold text-white'
+                  : 'tabular-nums'
               }
             >
               {day}
@@ -68,6 +69,6 @@ export const CalendarWidget: React.FC<CalendarWidgetProps> = ({ onOpenBooking })
           )
         })}
       </div>
-    </div>
+    </button>
   )
 }

@@ -1,5 +1,5 @@
 import React, { useRef } from 'react'
-import { motion, useMotionValue, useSpring, useTransform, MotionValue } from 'framer-motion'
+import { motion, useSpring, useTransform, MotionValue } from 'framer-motion'
 
 interface DockIconProps {
   label: string
@@ -22,7 +22,7 @@ export const DockIcon: React.FC<DockIconProps> = ({
   badge,
   active = false,
 }) => {
-  const ref = useRef<HTMLDivElement>(null)
+  const ref = useRef<HTMLButtonElement>(null)
 
   const distance = useTransform(mouseX, (val) => {
     const bounds = ref.current?.getBoundingClientRect()
@@ -42,31 +42,36 @@ export const DockIcon: React.FC<DockIconProps> = ({
   })
 
   return (
-    <motion.div
+    <motion.button
       ref={ref}
+      type="button"
+      aria-label={label}
       style={{ width, height: width }}
       onClick={onClick}
-      className="group relative flex aspect-square items-center justify-center cursor-pointer select-none"
+      className="group relative flex aspect-square min-h-[44px] min-w-[44px] items-center justify-center rounded-xl cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] focus-visible:ring-offset-2"
     >
-      <div className="flex h-full w-full items-center justify-center drop-shadow-[0_4px_10px_rgba(0,0,0,0.18)] transition-all duration-150 group-hover:brightness-105 group-active:scale-95">
+      <div className="flex h-full w-full items-center justify-center drop-shadow-dock-icon transition-[transform,filter] duration-150 group-hover:brightness-105 group-active:scale-95">
         {icon}
       </div>
 
       {badge && (
-        <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#ef4444] px-1 text-[8px] font-bold text-white shadow ring-1 ring-white">
+        <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--color-danger-dark)] px-1 text-[11px] font-bold text-white shadow ring-1 ring-white">
           {badge}
         </span>
       )}
 
       {/* Active running app indicator dot */}
       {active && (
-        <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 h-1 w-1 rounded-full bg-neutral-800" />
+        <span aria-hidden="true" className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 h-1 w-1 rounded-full bg-neutral-800" />
       )}
 
       {/* Tooltip (Desktop only to prevent sticky touch overlays on mobile) */}
-      <span className="hidden sm:block pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-neutral-900/90 px-2 py-0.5 text-[10px] font-medium text-white opacity-0 shadow-lg backdrop-blur-sm transition-opacity group-hover:opacity-100 z-50">
+      <span
+        aria-hidden="true"
+        className="hidden sm:block pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-neutral-900 px-2.5 py-1 text-[11px] font-medium text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 z-50"
+      >
         {label}
       </span>
-    </motion.div>
+    </motion.button>
   )
 }
