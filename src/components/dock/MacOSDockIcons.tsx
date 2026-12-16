@@ -4,7 +4,7 @@ import React from 'react'
  * 1. macOS Launchpad / Desktop Icon
  */
 export const MacOSLaunchpadIcon: React.FC = () => (
-  <svg viewBox="0 0 64 64" className="h-full w-full">
+  <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
     <defs>
       <linearGradient id="launchpadBg" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stopColor="#3E3E42" />
@@ -41,7 +41,7 @@ export const MacOSLaunchpadIcon: React.FC = () => (
  * 2. Authentic macOS Finder Icon (The Smiling Dual-Tone Blue Face)
  */
 export const MacOSFinderIcon: React.FC = () => (
-  <svg viewBox="0 0 64 64" className="h-full w-full">
+  <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
     <defs>
       <linearGradient id="finderLeft" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stopColor="#A5D9FD" />
@@ -79,7 +79,7 @@ export const MacOSFinderIcon: React.FC = () => (
  * 3. Authentic macOS QuickTime Player Icon (Showreel)
  */
 export const MacOSQuickTimeIcon: React.FC = () => (
-  <svg viewBox="0 0 64 64" className="h-full w-full">
+  <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
     <defs>
       <linearGradient id="qtBg" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stopColor="#323338" />
@@ -110,7 +110,7 @@ export const MacOSQuickTimeIcon: React.FC = () => (
  * 4. Authentic macOS Keynote Icon (Metrics & Growth / Superpowers)
  */
 export const MacOSKeynoteIcon: React.FC = () => (
-  <svg viewBox="0 0 64 64" className="h-full w-full">
+  <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
     <defs>
       <linearGradient id="keynoteBg" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stopColor="#3B82F6" />
@@ -136,7 +136,7 @@ export const MacOSKeynoteIcon: React.FC = () => (
  * 5. Authentic macOS Terminal Icon
  */
 export const MacOSTerminalIcon: React.FC = () => (
-  <svg viewBox="0 0 64 64" className="h-full w-full">
+  <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
     <defs>
       <linearGradient id="termBg" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stopColor="#2A2B2E" />
@@ -157,7 +157,7 @@ export const MacOSTerminalIcon: React.FC = () => (
  * 6. Authentic macOS Mail Icon
  */
 export const MacOSMailIcon: React.FC = () => (
-  <svg viewBox="0 0 64 64" className="h-full w-full">
+  <svg viewBox="0 0 64 64" className="h-full w-full" aria-hidden="true">
     <defs>
       <linearGradient id="mailBg" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stopColor="#38BDF8" />

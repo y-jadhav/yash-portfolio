@@ -8,7 +8,7 @@ import React from 'react'
 
 // 1. Doodle Desktop / iMac (Home)
 export const DoodleDesktopIcon: React.FC = () => (
-  <svg viewBox="0 0 60 60" className="h-full w-full">
+  <svg viewBox="0 0 60 60" className="h-full w-full" aria-hidden="true">
     <defs>
       <linearGradient id="doodleDeskBg" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stopColor="#FFFFFF" />
@@ -44,7 +44,7 @@ export const DoodleDesktopIcon: React.FC = () => (
 
 // 2. Doodle macOS Folder (Work & Case Studies)
 export const DoodleFolderIcon: React.FC = () => (
-  <svg viewBox="0 0 60 60" className="h-full w-full">
+  <svg viewBox="0 0 60 60" className="h-full w-full" aria-hidden="true">
     <defs>
       <linearGradient id="doodleFolderBg" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stopColor="#FFFFFF" />
@@ -85,7 +85,7 @@ export const DoodleFolderIcon: React.FC = () => (
 
 // 3. Doodle Clapperboard (Watch 4K Showreel)
 export const DoodleShowreelIcon: React.FC = () => (
-  <svg viewBox="0 0 60 60" className="h-full w-full">
+  <svg viewBox="0 0 60 60" className="h-full w-full" aria-hidden="true">
     <defs>
       <linearGradient id="doodleReelBg" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stopColor="#FFFFFF" />
@@ -125,7 +125,7 @@ export const DoodleShowreelIcon: React.FC = () => (
 
 // 4. Doodle Growth, Power & Graphs (Superpowers & Metrics)
 export const DoodleGrowthGraphIcon: React.FC = () => (
-  <svg viewBox="0 0 60 60" className="h-full w-full">
+  <svg viewBox="0 0 60 60" className="h-full w-full" aria-hidden="true">
     <defs>
       <linearGradient id="doodleGrowthBg" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stopColor="#FFFFFF" />
@@ -172,7 +172,7 @@ export const DoodleGrowthGraphIcon: React.FC = () => (
 
 // 5. Light-Themed Flaticon Robot (Terminal / AI CLI)
 export const DoodleRobotIcon: React.FC = () => (
-  <svg viewBox="0 0 60 60" className="h-full w-full">
+  <svg viewBox="0 0 60 60" className="h-full w-full" aria-hidden="true">
     <defs>
       <linearGradient id="doodleRobotLightBg" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stopColor="#FFFFFF" />
@@ -197,7 +197,7 @@ export const DoodleRobotIcon: React.FC = () => (
 
 // 6. Doodle Paper Plane (Direct Contact)
 export const DoodleContactIcon: React.FC = () => (
-  <svg viewBox="0 0 60 60" className="h-full w-full">
+  <svg viewBox="0 0 60 60" className="h-full w-full" aria-hidden="true">
     <defs>
       <linearGradient id="doodleContactBg" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stopColor="#FFFFFF" />

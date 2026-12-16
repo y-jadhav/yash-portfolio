@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { CaseStudy } from '../../types'
-import { X, Minus, Maximize2, Folder, Film, ArrowLeft, ArrowRight, Share2, Tag, CheckCircle2, FileText, Image as ImageIcon } from 'lucide-react'
+import { X, Minus, Maximize2, Folder, Film, ArrowLeft, ArrowRight, Share2, Tag, CheckCircle2, FileText, Image as ImageIcon, Monitor } from 'lucide-react'
 import { usePreloadedVideo } from '../../utils/videoPreloader'
 
 interface FinderModalProps {
@@ -51,30 +51,33 @@ export const FinderModal: React.FC<FinderModalProps> = ({
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/40 backdrop-blur-sm animate-cardin"
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${caseStudy.folderName} case study window`}
         onClick={(e) => e.stopPropagation()}
-        className="relative flex h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-black/15 bg-white shadow-[0_25px_60px_rgba(0,0,0,0.25)]"
+        className="relative flex h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-black/15 bg-white shadow-modal"
       >
         {/* macOS Title Bar */}
-        <div className="relative flex h-11 shrink-0 items-center justify-between border-b border-black/10 bg-[#f6f6f6] px-3 sm:px-4 select-none">
+        <div className="relative flex h-11 shrink-0 items-center justify-between border-b border-black/10 bg-[var(--color-surface-chrome)] px-3 sm:px-4 select-none">
           {/* Traffic Lights: Exact 12px circles with equal 8px gap */}
           <div className="flex items-center gap-2 shrink-0 z-10">
             <button
               onClick={onClose}
               title="Close [Esc]"
-              className="group relative flex h-3 w-3 items-center justify-center rounded-full bg-[#ff5f57] border border-[#e0443e] hover:opacity-80 transition-opacity cursor-pointer touch-manipulation before:content-[''] before:absolute before:-inset-2.5 before:rounded-full active:scale-90"
+              className="group relative flex h-3 w-3 items-center justify-center rounded-full bg-[var(--color-traffic-red)] border border-black/15 hover:opacity-80 transition-opacity cursor-pointer touch-manipulation before:content-[''] before:absolute before:-inset-2.5 before:rounded-full active:scale-90"
             >
               <X size={7} className="opacity-0 group-hover:opacity-100 text-black/70" />
             </button>
             <button
               onClick={onClose}
               title="Minimize"
-              className="flex h-3 w-3 items-center justify-center rounded-full bg-[#febc2e] border border-[#d89e24] hover:opacity-80 transition-opacity"
+              className="flex h-3 w-3 items-center justify-center rounded-full bg-[var(--color-traffic-yellow)] border border-black/15 hover:opacity-80 transition-opacity"
             >
               <Minus size={7} className="opacity-0 hover:opacity-100 text-black/70" />
             </button>
             <button
               title="Zoom"
-              className="flex h-3 w-3 items-center justify-center rounded-full bg-[#28c840] border border-[#1aab29] hover:opacity-80 transition-opacity"
+              className="flex h-3 w-3 items-center justify-center rounded-full bg-[var(--color-traffic-green)] border border-black/15 hover:opacity-80 transition-opacity"
             >
               <Maximize2 size={6} className="opacity-0 hover:opacity-100 text-black/70" />
             </button>
@@ -82,7 +85,7 @@ export const FinderModal: React.FC<FinderModalProps> = ({
 
           {/* Window Title & Breadcrumbs: Always Center-Aligned & Single Line */}
           <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center gap-1.5 font-sans text-xs font-semibold text-neutral-600 max-w-[62%] sm:max-w-[70%] whitespace-nowrap">
-            <Folder size={14} className="text-[#57A4F0] shrink-0" />
+            <Folder size={14} className="text-[var(--color-sky)] shrink-0" />
             <span className="hidden sm:inline text-neutral-500">Finder</span>
             <span className="hidden sm:inline text-neutral-300">/</span>
             <span className="hidden sm:inline text-neutral-500">Case Studies</span>
@@ -97,25 +100,25 @@ export const FinderModal: React.FC<FinderModalProps> = ({
         {/* Finder Content Area with Sidebar */}
         <div className="flex flex-1 overflow-hidden">
           {/* Left Sidebar */}
-          <div className="hidden md:flex w-52 shrink-0 flex-col justify-between border-r border-black/10 bg-[#f9f9fa] p-3 text-xs select-none">
+          <div className="hidden md:flex w-52 shrink-0 flex-col justify-between border-r border-black/10 bg-[var(--color-surface-sidebar)] p-3 text-xs select-none">
             <div className="space-y-4">
               <div>
-                <p className="px-2 text-[10px] font-bold text-neutral-400 uppercase tracking-wider">Favorites</p>
+                <p className="px-2 text-[11px] font-bold text-neutral-500">Favorites</p>
                 <div className="mt-1 space-y-0.5">
                   <button
                     onClick={onClose}
                     className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 font-medium text-neutral-600 hover:bg-black/5"
                   >
-                    <span className="text-sm">🖥</span> Desktop
+                    <Monitor size={14} aria-hidden="true" /> Desktop
                   </button>
-                  <button className="flex w-full items-center gap-2 rounded-md bg-[#57A4F0]/15 px-2 py-1.5 font-bold text-[#57A4F0]">
-                    <span className="text-sm">📁</span> Case Studies
+                  <button className="flex w-full items-center gap-2 rounded-md bg-[var(--color-sky)]/15 px-2 py-1.5 font-bold text-[var(--color-sky)]">
+                    <Folder size={14} aria-hidden="true" /> Case Studies
                   </button>
                 </div>
               </div>
 
               <div>
-                <p className="px-2 text-[10px] font-bold text-neutral-400 uppercase tracking-wider">Case Studies</p>
+                <p className="px-2 text-[11px] font-bold text-neutral-500">Case Studies</p>
                 <div className="mt-1 space-y-0.5">
                   {allStudies.map((s) => {
                     const isSelected = s.id === caseStudy.id
@@ -125,7 +128,7 @@ export const FinderModal: React.FC<FinderModalProps> = ({
                         onClick={() => onSelectOtherStudy(s)}
                         className={`flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left font-medium transition-colors ${
                           isSelected
-                            ? 'bg-[#57A4F0] text-white font-bold'
+                            ? 'bg-[var(--color-sky)] text-white font-bold'
                             : 'text-neutral-700 hover:bg-black/5'
                         }`}
                       >
@@ -152,10 +155,10 @@ export const FinderModal: React.FC<FinderModalProps> = ({
             {/* Top Category Badge */}
             <div className="flex items-center justify-between border-b border-black/5 pb-3 sm:pb-4">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-[#57A4F0]/15 px-2.5 sm:px-3 py-0.5 sm:py-1 font-mono text-[11px] sm:text-xs font-bold text-[#57A4F0]">
+                <span className="rounded-full bg-[var(--color-sky)]/15 px-2.5 sm:px-3 py-0.5 sm:py-1 text-[11px] sm:text-xs font-bold text-[var(--color-sky)]">
                   Superpower {caseStudy.number}
                 </span>
-                <span className="font-mono text-[11px] sm:text-xs text-neutral-400 font-medium">{caseStudy.category}</span>
+                <span className="text-[11px] sm:text-xs text-neutral-500 font-medium">{caseStudy.category}</span>
               </div>
             </div>
 
@@ -163,7 +166,7 @@ export const FinderModal: React.FC<FinderModalProps> = ({
             <h1 className="mt-4 sm:mt-5 text-xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 leading-snug sm:leading-tight">
               {caseStudy.title}
             </h1>
-            <p className="mt-1.5 sm:mt-2 text-sm sm:text-base font-semibold text-[#57A4F0]">
+            <p className="mt-1.5 sm:mt-2 text-sm sm:text-base font-semibold text-[var(--color-sky)]">
               {caseStudy.headline}
             </p>
 
@@ -173,6 +176,7 @@ export const FinderModal: React.FC<FinderModalProps> = ({
                 <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-neutral-900">
                   <video
                     src={resolvedVideoSrc}
+                    poster={`/thumbnails/${caseStudy.id === 'jnpa-port-visit' ? 'jnpa-port' : caseStudy.id === 'ai-saas-animation' ? 'ai-video' : caseStudy.id}.jpg`}
                     controls
                     playsInline
                     preload="metadata"
@@ -188,16 +192,16 @@ export const FinderModal: React.FC<FinderModalProps> = ({
 
             {/* Infographics & Report Covers Gallery if available */}
             {caseStudy.gallery && caseStudy.gallery.length > 0 && (
-              <div className="my-6 overflow-hidden rounded-2xl border border-black/10 bg-[#f8f9fa] p-4 shadow-sm">
+              <div className="my-6 overflow-hidden rounded-2xl border border-black/10 bg-[var(--color-surface-subtle)] p-4 shadow-sm">
                 {/* Top Header of the Gallery */}
                 <div className="mb-3 flex items-center justify-between border-b border-black/5 pb-2.5">
                   <div className="flex items-center gap-2">
-                    <span className="flex h-2 w-2 rounded-full bg-[#57A4F0]" />
-                    <span className="font-mono text-xs font-bold uppercase tracking-wider text-neutral-800">
+                    <span className="flex h-2 w-2 rounded-full bg-[var(--color-sky)]" />
+                    <span className="text-xs font-bold text-neutral-800">
                       Visual Infographics &amp; Publication Reports Showcase
                     </span>
                   </div>
-                  <span className="font-mono text-xs text-neutral-400">
+                  <span className="text-xs text-neutral-500 tabular-nums">
                     {activeGalleryIdx + 1} of {caseStudy.gallery.length} Assets
                   </span>
                 </div>
@@ -207,7 +211,7 @@ export const FinderModal: React.FC<FinderModalProps> = ({
                   <img
                     src={caseStudy.gallery[activeGalleryIdx].src}
                     alt={caseStudy.gallery[activeGalleryIdx].title}
-                    className="max-h-[460px] w-auto max-w-full rounded-lg object-contain shadow-md transition-all duration-200"
+                    className="max-h-[460px] w-auto max-w-full rounded-lg object-contain shadow-md transition-opacity duration-200"
                   />
                 </div>
 
@@ -243,9 +247,9 @@ export const FinderModal: React.FC<FinderModalProps> = ({
                       <button
                         key={idx}
                         onClick={() => setActiveGalleryIdx(idx)}
-                        className={`group flex items-center gap-2 rounded-lg p-2 text-left border transition-all ${
+                        className={`group flex items-center gap-2 rounded-lg p-2 text-left border transition-colors ${
                           isActive
-                            ? 'border-[#57A4F0] bg-blue-50/80 shadow-sm'
+                            ? 'border-[var(--color-sky)] bg-blue-50/80 shadow-sm'
                             : 'border-black/5 bg-white hover:border-black/15'
                         }`}
                       >
@@ -255,7 +259,7 @@ export const FinderModal: React.FC<FinderModalProps> = ({
                           className="h-10 w-10 shrink-0 rounded object-cover border border-black/5"
                         />
                         <div className="min-w-0">
-                          <p className={`truncate text-[11px] font-bold ${isActive ? 'text-[#3E8FE4]' : 'text-neutral-800 group-hover:text-black'}`}>
+                          <p className={`truncate text-[11px] font-bold ${isActive ? 'text-[var(--color-sky-dark)]' : 'text-neutral-800 group-hover:text-black'}`}>
                             {item.title}
                           </p>
                           <span className="text-[9px] text-neutral-400 font-mono">
@@ -278,7 +282,7 @@ export const FinderModal: React.FC<FinderModalProps> = ({
 
             {/* Key Deliverables & Notes */}
             <div className="mt-8 rounded-xl border border-amber-200/60 bg-amber-50/50 p-5">
-              <h3 className="font-mono text-xs font-bold tracking-wider text-amber-950 uppercase">
+              <h3 className="text-xs font-bold text-amber-950">
                 Production Deliverables &amp; Outcomes
               </h3>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -296,7 +300,7 @@ export const FinderModal: React.FC<FinderModalProps> = ({
 
             {/* Tools Used */}
             <div className="mt-8 border-t border-black/5 pt-4">
-              <p className="text-xs font-bold text-neutral-400 uppercase tracking-wider">
+              <p className="text-xs font-bold text-neutral-500">
                 Tools &amp; Workflows Deployed
               </p>
               <div className="mt-2.5 flex flex-wrap gap-2">
@@ -314,12 +318,12 @@ export const FinderModal: React.FC<FinderModalProps> = ({
         </div>
 
         {/* Mobile Navigation Toolbar between Case Studies */}
-        <div className="flex md:hidden items-center justify-between border-t border-black/10 bg-[#f8f9fa] px-3.5 py-2.5 text-xs select-none shrink-0">
+        <div className="flex md:hidden items-center justify-between border-t border-black/10 bg-[var(--color-surface-subtle)] px-3.5 py-2.5 text-xs select-none shrink-0">
           <button
             onClick={() => onSelectOtherStudy(prevStudy)}
             className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-medium text-neutral-700 bg-white border border-black/10 shadow-sm active:scale-95 transition-transform"
           >
-            <ArrowLeft size={13} className="text-[#57A4F0]" />
+            <ArrowLeft size={13} className="text-[var(--color-sky)]" />
             <span className="truncate max-w-[95px] text-[11px] font-semibold">{prevStudy.folderName}</span>
           </button>
 
@@ -332,7 +336,7 @@ export const FinderModal: React.FC<FinderModalProps> = ({
             className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-medium text-neutral-700 bg-white border border-black/10 shadow-sm active:scale-95 transition-transform"
           >
             <span className="truncate max-w-[95px] text-[11px] font-semibold">{nextStudy.folderName}</span>
-            <ArrowRight size={13} className="text-[#57A4F0]" />
+            <ArrowRight size={13} className="text-[var(--color-sky)]" />
           </button>
         </div>
       </div>

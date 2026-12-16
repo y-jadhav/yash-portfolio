@@ -7,7 +7,7 @@ import React from 'react'
 
 // 1. iOS Safari (Desktop / Home)
 export const IOSSafariIcon: React.FC = () => (
-  <svg viewBox="0 0 60 60" className="h-full w-full">
+  <svg viewBox="0 0 60 60" className="h-full w-full" aria-hidden="true">
     <defs>
       <linearGradient id="safariBg" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stopColor="#41A3FF" />
@@ -48,7 +48,7 @@ export const IOSSafariIcon: React.FC = () => (
 
 // 2. iOS Files (Work & Case Studies)
 export const IOSFilesIcon: React.FC = () => (
-  <svg viewBox="0 0 60 60" className="h-full w-full">
+  <svg viewBox="0 0 60 60" className="h-full w-full" aria-hidden="true">
     <defs>
       <linearGradient id="filesFolderTab" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stopColor="#4BB0FE" />
@@ -84,7 +84,7 @@ export const IOSFilesIcon: React.FC = () => (
 
 // 3. iOS Camera (Watch 4K Showreel / Video)
 export const IOSCameraIcon: React.FC = () => (
-  <svg viewBox="0 0 60 60" className="h-full w-full">
+  <svg viewBox="0 0 60 60" className="h-full w-full" aria-hidden="true">
     <defs>
       <linearGradient id="camBody" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stopColor="#4A4A4D" />
@@ -122,7 +122,7 @@ export const IOSCameraIcon: React.FC = () => (
 
 // 4. iOS Shortcuts (Superpowers & Metrics)
 export const IOSShortcutsIcon: React.FC = () => (
-  <svg viewBox="0 0 60 60" className="h-full w-full">
+  <svg viewBox="0 0 60 60" className="h-full w-full" aria-hidden="true">
     <defs>
       <linearGradient id="shortcutsPink" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stopColor="#FF375F" />
@@ -149,7 +149,7 @@ export const IOSShortcutsIcon: React.FC = () => (
 
 // 5. iOS Terminal (CLI Suite)
 export const IOSTerminalIcon: React.FC = () => (
-  <svg viewBox="0 0 60 60" className="h-full w-full">
+  <svg viewBox="0 0 60 60" className="h-full w-full" aria-hidden="true">
     <defs>
       <linearGradient id="termBg" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stopColor="#2C2C2E" />
@@ -171,7 +171,7 @@ export const IOSTerminalIcon: React.FC = () => (
 
 // 6. iOS Messages (Direct Contact)
 export const IOSMessagesIcon: React.FC = () => (
-  <svg viewBox="0 0 60 60" className="h-full w-full">
+  <svg viewBox="0 0 60 60" className="h-full w-full" aria-hidden="true">
     <defs>
       <linearGradient id="messagesBg" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stopColor="#3CD664" />

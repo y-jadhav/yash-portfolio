@@ -136,7 +136,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ onClose, onPlayRee
       case 'play reel':
       case 'reel':
       case 'play':
-        result = <p className="text-emerald-400">Launching 4K Showreel Player window...</p>
+        result = <p className="text-emerald-400">Launching 4K Showreel Player window…</p>
         setTimeout(() => onPlayReel(), 400)
         break
 
@@ -144,9 +144,9 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ onClose, onPlayRee
         result = (
           <div className="text-xs space-y-1">
             <p className="text-amber-400 font-bold">Contact Coordinates:</p>
-            <p>📧 Email: <a href="mailto:yashjadhav8007@gmail.com" className="text-[#57A4F0] underline">yashjadhav8007@gmail.com</a></p>
-            <p>📱 Phone: <a href="tel:+919096833243" className="text-[#57A4F0] underline">+91 9096833243</a></p>
-            <p>🔗 LinkedIn: <a href="https://www.linkedin.com/in/yashjadhav-yj/" target="_blank" rel="noreferrer" className="text-[#57A4F0] underline">linkedin.com/in/yashjadhav-yj/</a></p>
+            <p>Email: <a href="mailto:yashjadhav8007@gmail.com" className="text-[var(--color-sky)] underline">yashjadhav8007@gmail.com</a></p>
+            <p>Phone: <a href="tel:+919096833243" className="text-[var(--color-sky)] underline">+91 9096833243</a></p>
+            <p>LinkedIn: <a href="https://www.linkedin.com/in/yashjadhav-yj/" target="_blank" rel="noreferrer" className="text-[var(--color-sky)] underline">linkedin.com/in/yashjadhav-yj/</a></p>
           </div>
         )
         break
@@ -154,7 +154,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ onClose, onPlayRee
       case 'neofetch':
         result = (
           <div className="font-mono text-xs flex gap-4 text-neutral-300">
-            <div className="text-[#57A4F0] leading-none select-none">
+            <div className="text-[var(--color-sky)] leading-none select-none">
               <pre>{`
     .---.
    /     \\
@@ -202,22 +202,25 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({ onClose, onPlayRee
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/50 backdrop-blur-sm animate-cardin"
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Interactive AI Terminal"
         onClick={(e) => e.stopPropagation()}
-        className="relative flex h-[75vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#121214] shadow-[0_25px_60px_rgba(0,0,0,0.5)]"
+        className="relative flex h-[75vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[var(--color-dark-surface)] shadow-modal"
       >
         {/* Title bar */}
-        <div className="relative flex h-10 shrink-0 items-center justify-between border-b border-white/10 bg-[#1c1c1f] px-4 select-none">
+        <div className="relative flex h-10 shrink-0 items-center justify-between border-b border-white/10 bg-[var(--color-dark-chrome)] px-4 select-none">
           {/* Traffic Lights: Exact 12px circles with equal 8px gap */}
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={onClose}
               title="Close [Esc]"
-              className="group relative flex h-3 w-3 items-center justify-center rounded-full bg-[#ff5f57] border border-[#e0443e] hover:opacity-80 transition-opacity cursor-pointer touch-manipulation before:content-[''] before:absolute before:-inset-2.5 before:rounded-full active:scale-90"
+              className="group relative flex h-3 w-3 items-center justify-center rounded-full bg-[var(--color-traffic-red)] border border-black/15 hover:opacity-80 transition-opacity cursor-pointer touch-manipulation before:content-[''] before:absolute before:-inset-2.5 before:rounded-full active:scale-90"
             >
               <X size={7} className="opacity-0 group-hover:opacity-100 text-black/70" />
             </button>
-            <div className="h-3 w-3 rounded-full bg-[#febc2e] border border-[#d89e24]" />
-            <div className="h-3 w-3 rounded-full bg-[#28c840] border border-[#1aab29]" />
+            <div className="h-3 w-3 rounded-full bg-[var(--color-traffic-yellow)] border border-black/15" />
+            <div className="h-3 w-3 rounded-full bg-[var(--color-traffic-green)] border border-black/15" />
           </div>
 
           <div className="flex items-center gap-1.5 font-mono text-xs text-neutral-400">

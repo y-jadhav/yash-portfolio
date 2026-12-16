@@ -10,7 +10,7 @@ const SQUIRCLE_PATH =
 
 // Base White Squircle Tile
 const SquircleTile: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <svg viewBox="0 0 60 60" className="h-full w-full select-none" fill="none">
+  <svg viewBox="0 0 60 60" className="h-full w-full select-none" fill="none" aria-hidden="true">
     <defs>
       <filter id="tileShadow" x="-15%" y="-15%" width="130%" height="130%">
         <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" floodColor="#000000" floodOpacity="0.08" />

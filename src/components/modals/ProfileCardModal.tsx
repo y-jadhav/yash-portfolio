@@ -26,22 +26,25 @@ export const ProfileCardModal: React.FC<ProfileCardModalProps> = ({ onClose }) =
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/50 backdrop-blur-md animate-cardin"
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="About Yash Jadhav"
         onClick={(e) => e.stopPropagation()}
-        className="relative flex w-full max-w-2xl sm:max-w-3xl max-h-[90vh] flex-col overflow-hidden rounded-3xl border border-white/80 bg-white/95 shadow-[0_30px_90px_rgba(0,0,0,0.25)] backdrop-blur-2xl transition-all"
+        className="relative flex w-full max-w-2xl sm:max-w-3xl max-h-[90vh] flex-col overflow-hidden rounded-3xl border border-white/80 bg-white/95 shadow-profile backdrop-blur-md transition-opacity"
       >
         {/* macOS Window Title Bar */}
-        <div className="relative flex h-11 shrink-0 items-center justify-between border-b border-black/5 bg-[#f6f6f8]/80 px-3 sm:px-4 select-none">
+        <div className="relative flex h-11 shrink-0 items-center justify-between border-b border-black/5 bg-[var(--color-surface-chrome)]/80 px-3 sm:px-4 select-none">
           {/* macOS Traffic Lights: Exact 12px circles with equal 8px gap */}
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={onClose}
-              className="group relative flex h-3 w-3 items-center justify-center rounded-full bg-[#ff5f57] border border-[#e0443e] hover:opacity-80 transition-opacity cursor-pointer touch-manipulation before:content-[''] before:absolute before:-inset-2.5 before:rounded-full active:scale-90"
+              className="group relative flex h-3 w-3 items-center justify-center rounded-full bg-[var(--color-traffic-red)] border border-black/15 hover:opacity-80 transition-opacity cursor-pointer touch-manipulation before:content-[''] before:absolute before:-inset-2.5 before:rounded-full active:scale-90"
               title="Close [Esc]"
             >
               <X size={7} className="opacity-0 group-hover:opacity-100 text-black/70" />
             </button>
-            <div className="h-3 w-3 rounded-full bg-[#febc2e] border border-[#d89e24]" />
-            <div className="h-3 w-3 rounded-full bg-[#28c840] border border-[#1aab29]" />
+            <div className="h-3 w-3 rounded-full bg-[var(--color-traffic-yellow)] border border-black/15" />
+            <div className="h-3 w-3 rounded-full bg-[var(--color-traffic-green)] border border-black/15" />
           </div>
 
           {/* Window Title */}
@@ -60,12 +63,12 @@ export const ProfileCardModal: React.FC<ProfileCardModalProps> = ({ onClose }) =
               <img
                 src="/yash-portrait.jpg"
                 alt={personalInfo.name}
-                className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                className="h-full w-full object-cover object-top"
               />
               <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-black/10" />
 
               {/* Hi-Res Badge */}
-              <div className="absolute bottom-2.5 right-2.5 rounded-md bg-black/50 px-2 py-0.5 text-[9px] font-mono text-white/90 backdrop-blur-sm">
+              <div className="absolute bottom-2.5 right-2.5 rounded-md bg-black/50 px-2 py-0.5 text-[11px] font-sans text-white/90 backdrop-blur-sm">
                 4K Ultra HD
               </div>
             </div>
@@ -78,7 +81,7 @@ export const ProfileCardModal: React.FC<ProfileCardModalProps> = ({ onClose }) =
               <h2 className="text-2xl font-extrabold tracking-tight text-neutral-900">
                 {personalInfo.name}
               </h2>
-              <p className="font-sans text-xs font-semibold text-[#57A4F0]">
+              <p className="font-sans text-xs font-semibold text-[var(--color-sky)]">
                 {personalInfo.title}
               </p>
 
@@ -90,7 +93,7 @@ export const ProfileCardModal: React.FC<ProfileCardModalProps> = ({ onClose }) =
               {/* Personal Details Grid */}
               <div className="mt-4 space-y-2 border-t border-black/5 pt-3">
                 <div className="flex items-start gap-2 text-xs text-neutral-700">
-                  <Briefcase size={14} className="text-[#57A4F0] shrink-0 mt-0.5" />
+                  <Briefcase size={14} className="text-[var(--color-sky)] shrink-0 mt-0.5" />
                   <div className="leading-tight">
                     <span className="font-semibold text-neutral-900 mr-1.5">Current Role:</span>
                     <span className="text-neutral-600">{personalInfo.currentRole}</span>
@@ -98,7 +101,7 @@ export const ProfileCardModal: React.FC<ProfileCardModalProps> = ({ onClose }) =
                 </div>
 
                 <div className="flex items-start gap-2 text-xs text-neutral-700">
-                  <GraduationCap size={14} className="text-[#57A4F0] shrink-0 mt-0.5" />
+                  <GraduationCap size={14} className="text-[var(--color-sky)] shrink-0 mt-0.5" />
                   <div className="leading-tight">
                     <span className="font-semibold text-neutral-900 mr-1.5">Education:</span>
                     <span className="text-neutral-600">{personalInfo.education}</span>
@@ -106,7 +109,7 @@ export const ProfileCardModal: React.FC<ProfileCardModalProps> = ({ onClose }) =
                 </div>
 
                 <div className="flex items-start gap-2 text-xs text-neutral-700">
-                  <MapPin size={14} className="text-[#57A4F0] shrink-0 mt-0.5" />
+                  <MapPin size={14} className="text-[var(--color-sky)] shrink-0 mt-0.5" />
                   <div className="leading-tight">
                     <span className="font-semibold text-neutral-900 mr-1.5">Location:</span>
                     <span className="text-neutral-600">{personalInfo.location}</span>
@@ -114,7 +117,7 @@ export const ProfileCardModal: React.FC<ProfileCardModalProps> = ({ onClose }) =
                 </div>
 
                 <div className="flex items-start gap-2 text-xs text-neutral-700">
-                  <Sparkles size={14} className="text-[#57A4F0] shrink-0 mt-0.5" />
+                  <Sparkles size={14} className="text-[var(--color-sky)] shrink-0 mt-0.5" />
                   <div className="leading-tight">
                     <span className="font-semibold text-neutral-900 mr-1.5">Core Tools:</span>
                     <span className="text-neutral-600">Adobe Suite, Gen AI, Antigravity</span>

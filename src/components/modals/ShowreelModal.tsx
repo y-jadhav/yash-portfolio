@@ -152,34 +152,37 @@ export const ShowreelModal: React.FC<ShowreelModalProps> = ({
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-md animate-cardin"
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={videoTitle || 'Program Monitor Showreel'}
         onClick={(e) => e.stopPropagation()}
-        className="relative flex h-[90vh] max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#121214] shadow-[0_30px_70px_rgba(0,0,0,0.6)]"
+        className="relative flex h-[90vh] max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[var(--color-dark-surface)] shadow-modal"
       >
         {/* Premiere-style Title Bar */}
-        <div className="relative flex h-11 shrink-0 items-center justify-between border-b border-white/10 bg-[#1c1c1f] px-3 sm:px-4 select-none gap-2">
+        <div className="relative flex h-11 shrink-0 items-center justify-between border-b border-white/10 bg-[var(--color-dark-chrome)] px-3 sm:px-4 select-none gap-2">
           {/* Traffic Lights: Exact 12px circles with equal 8px gap */}
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={onClose}
               title="Close [Esc]"
-              className="group relative flex h-3 w-3 items-center justify-center rounded-full bg-[#ff5f57] border border-[#e0443e] hover:opacity-80 transition-opacity cursor-pointer touch-manipulation before:content-[''] before:absolute before:-inset-2.5 before:rounded-full active:scale-90"
+              className="group relative flex h-3 w-3 items-center justify-center rounded-full bg-[var(--color-traffic-red)] border border-black/15 hover:opacity-80 transition-opacity cursor-pointer touch-manipulation before:content-[''] before:absolute before:-inset-2.5 before:rounded-full active:scale-90"
             >
               <X size={7} className="opacity-0 group-hover:opacity-100 text-black/70" />
             </button>
-            <div className="h-3 w-3 rounded-full bg-[#febc2e] border border-[#d89e24]" />
-            <div className="h-3 w-3 rounded-full bg-[#28c840] border border-[#1aab29]" />
+            <div className="h-3 w-3 rounded-full bg-[var(--color-traffic-yellow)] border border-black/15" />
+            <div className="h-3 w-3 rounded-full bg-[var(--color-traffic-green)] border border-black/15" />
           </div>
 
           <div className="flex min-w-0 flex-1 items-center justify-center gap-1.5 font-mono text-xs text-neutral-300 px-1">
             {isImage ? (
               <ImageIcon size={14} className="shrink-0 text-emerald-400" />
             ) : (
-              <Film size={14} className="shrink-0 text-[#57A4F0]" />
+              <Film size={14} className="shrink-0 text-[var(--color-sky)]" />
             )}
             <span className="hidden sm:inline font-bold text-white whitespace-nowrap">
               {isImage ? 'Media Viewer:' : 'Program Monitor:'}
             </span>
-            <span className="text-[#57A4F0] truncate font-medium text-[11px] sm:text-xs">
+            <span className="text-[var(--color-sky)] truncate font-medium text-[11px] sm:text-xs">
               {isImage ? `Ciper Analytics — ${currentGalleryItem.title}` : videoTitle}
             </span>
           </div>
@@ -206,7 +209,7 @@ export const ShowreelModal: React.FC<ShowreelModalProps> = ({
               {/* Previous Arrow Button */}
               <button
                 onClick={() => setActiveImageIdx((prev) => (prev - 1 + CIPER_GALLERY.length) % CIPER_GALLERY.length)}
-                className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/85 backdrop-blur-md border border-white/20 transition-all hover:scale-105 shadow-xl cursor-pointer"
+                className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/85 backdrop-blur-md border border-white/20 transition-transform hover:scale-105 cursor-pointer"
                 title="Previous Image [←]"
               >
                 <ChevronLeft size={22} />
@@ -218,14 +221,14 @@ export const ShowreelModal: React.FC<ShowreelModalProps> = ({
                   key={currentGalleryItem.src}
                   src={currentGalleryItem.src}
                   alt={currentGalleryItem.title}
-                  className="max-h-full max-w-full w-auto h-auto object-contain rounded-xl shadow-2xl drop-shadow-[0_10px_35px_rgba(0,0,0,0.7)] transition-all duration-200"
+                  className="max-h-full max-w-full w-auto h-auto object-contain rounded-xl drop-shadow-showreel-img transition-opacity duration-200"
                 />
               </div>
 
               {/* Next Arrow Button */}
               <button
                 onClick={() => setActiveImageIdx((prev) => (prev + 1) % CIPER_GALLERY.length)}
-                className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/85 backdrop-blur-md border border-white/20 transition-all hover:scale-105 shadow-xl cursor-pointer"
+                className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/85 backdrop-blur-md border border-white/20 transition-transform hover:scale-105 cursor-pointer"
                 title="Next Image [→]"
               >
                 <ChevronRight size={22} />
@@ -236,6 +239,7 @@ export const ShowreelModal: React.FC<ShowreelModalProps> = ({
               <video
                 ref={videoRef}
                 src={activeStreamSrc}
+                poster="/thumbnails/jnpa-port.jpg"
                 autoPlay
                 playsInline
                 muted={isMuted}
@@ -262,7 +266,7 @@ export const ShowreelModal: React.FC<ShowreelModalProps> = ({
         </div>
 
         {/* Edit Suite Transport Controls & Timeline / Image Gallery Controls - SHRINK-0 (Always Visible) */}
-        <div className="shrink-0 border-t border-white/10 bg-[#18181b] px-3.5 py-2.5 text-white">
+        <div className="shrink-0 border-t border-white/10 bg-[var(--color-dark-bar)] px-3.5 py-2.5 text-white">
           {!isImage ? (
             /* Video Timeline Scrubber */
             <div className="flex items-center gap-3">
@@ -277,7 +281,7 @@ export const ShowreelModal: React.FC<ShowreelModalProps> = ({
                   setCurrentTime(val)
                   if (videoRef.current) videoRef.current.currentTime = val
                 }}
-                className="h-1.5 w-full appearance-none rounded-lg bg-neutral-700 accent-[#57A4F0] cursor-pointer"
+                className="h-1.5 w-full appearance-none rounded-lg bg-neutral-700 accent-[var(--color-sky)] cursor-pointer"
               />
               <span className="font-mono text-[10px] text-neutral-400 whitespace-nowrap">
                 {formatTimecode(duration)}
@@ -301,7 +305,7 @@ export const ShowreelModal: React.FC<ShowreelModalProps> = ({
                     href={currentGalleryItem.pdfUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#57A4F0] hover:bg-[#3E8FE4] px-3 py-1.5 text-xs font-semibold text-white shadow-md transition-colors shrink-0"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--color-sky)] hover:bg-[var(--color-sky-dark)] px-3 py-1.5 text-xs font-semibold text-white shadow-md transition-colors shrink-0"
                   >
                     <FileText size={13} />
                     Open 10-Slide PDF ↗
@@ -317,9 +321,9 @@ export const ShowreelModal: React.FC<ShowreelModalProps> = ({
                     <button
                       key={item.src}
                       onClick={() => setActiveImageIdx(idx)}
-                      className={`group relative flex aspect-[4/5] h-13 sm:h-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border transition-all duration-150 cursor-pointer ${
+                      className={`group relative flex aspect-[4/5] h-13 sm:h-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border transition-[transform,opacity,border-color] duration-150 cursor-pointer ${
                         isSelected
-                          ? 'border-[#57A4F0] ring-2 ring-[#57A4F0]/70 shadow-lg scale-105'
+                          ? 'border-[var(--color-sky)] ring-2 ring-[var(--color-sky)]/70 shadow-lg scale-105'
                           : 'border-white/15 bg-neutral-900/80 opacity-70 hover:opacity-100 hover:border-white/40 hover:scale-105'
                       }`}
                       title={item.title}
@@ -361,7 +365,7 @@ export const ShowreelModal: React.FC<ShowreelModalProps> = ({
 
                 <button
                   onClick={togglePlay}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#57A4F0] text-white hover:bg-[#3E8FE4] transition-colors"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-sky)] text-white hover:bg-[var(--color-sky-dark)] transition-colors"
                   title="Play/Pause [Space]"
                 >
                   {isPlaying ? <Pause size={14} fill="currentColor" /> : <Play size={14} fill="currentColor" className="ml-0.5" />}
@@ -375,19 +379,22 @@ export const ShowreelModal: React.FC<ShowreelModalProps> = ({
                   {isMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
                 </button>
 
-                <span className="hidden sm:inline font-mono text-[10px] text-neutral-400 ml-2">
-                  Shuttle keys: <kbd className="bg-neutral-800 px-1 py-0.5 rounded text-neutral-300">Space</kbd> Play/Pause · <kbd className="bg-neutral-800 px-1 py-0.5 rounded text-neutral-300">J</kbd> Rewind · <kbd className="bg-neutral-800 px-1 py-0.5 rounded text-neutral-300">K</kbd> Pause · <kbd className="bg-neutral-800 px-1 py-0.5 rounded text-neutral-300">L</kbd> Forward
+                <span className="hidden sm:inline-flex items-center gap-2 text-[11px] text-neutral-400 ml-2">
+                  <span>Shuttle keys:</span>
+                  <span><kbd className="bg-neutral-800 px-1 py-0.5 rounded text-neutral-300">Space</kbd> Play/Pause</span>
+                  <span><kbd className="bg-neutral-800 px-1 py-0.5 rounded text-neutral-300">J</kbd> Rewind</span>
+                  <span><kbd className="bg-neutral-800 px-1 py-0.5 rounded text-neutral-300">K</kbd> Pause</span>
+                  <span><kbd className="bg-neutral-800 px-1 py-0.5 rounded text-neutral-300">L</kbd> Forward</span>
                 </span>
               </div>
             ) : (
-              <div className="flex items-center gap-2 text-xs font-mono text-neutral-400">
+              <div className="flex items-center gap-2 text-xs text-neutral-400">
                 <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
                 <span>Gallery:</span>
-                <kbd className="bg-neutral-800 px-1.5 py-0.5 rounded text-[10px] text-neutral-300">←</kbd>
-                <kbd className="bg-neutral-800 px-1.5 py-0.5 rounded text-[10px] text-neutral-300">→</kbd>
+                <kbd className="bg-neutral-800 px-1.5 py-0.5 rounded text-[11px] text-neutral-300">←</kbd>
+                <kbd className="bg-neutral-800 px-1.5 py-0.5 rounded text-[11px] text-neutral-300">→</kbd>
                 <span className="text-neutral-500 text-[11px]">Navigate</span>
-                <span className="text-neutral-600">·</span>
-                <kbd className="bg-neutral-800 px-1.5 py-0.5 rounded text-[10px] text-neutral-300">Esc</kbd>
+                <kbd className="bg-neutral-800 px-1.5 py-0.5 rounded text-[11px] text-neutral-300 ml-1">Esc</kbd>
                 <span className="text-neutral-500 text-[11px]">Close</span>
               </div>
             )}
